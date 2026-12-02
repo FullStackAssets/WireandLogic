@@ -24,7 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { siteConfig } from '@/site.config';
-import { generate, SYSTEM_PROMPT } from '@/lib/orchestrator/generate';
+import { buildUserPrompt, generate, SYSTEM_PROMPT } from '@/lib/orchestrator/generate';
 import { scrapeArticle } from '@/lib/orchestrator/research';
 import type { ResearchBundle } from '@/lib/orchestrator/types';
 import { checkPost, summarize, type CheckResult } from '@/lib/orchestrator/eval/checks';
@@ -107,7 +107,9 @@ async function main() {
       console.log(`- ${c.slug}: no source page could be read, skipped for both arms`);
       continue;
     }
-    const research = bundle.articles.map((a) => `${a.title}\n${a.content}`).join('\n\n') + `\n${bundle.winner.title}`;
+    // Ground against exactly what the model is shown (excerpts are truncated
+    // in the prompt), not the full scraped text.
+    const research = buildUserPrompt(bundle);
     for (const arm of arms) {
       if (calls++ > 0) await sleep(paceMs);
       let accepted: { raw: unknown; attempts: number; model: string } | undefined;

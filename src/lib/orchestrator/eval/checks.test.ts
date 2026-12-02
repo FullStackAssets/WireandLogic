@@ -90,6 +90,29 @@ describe('checkPost', () => {
   });
 });
 
+describe('grounding edge cases (review findings)', () => {
+  it('does not treat a long FAQ question attribute as a quotation', () => {
+    const b = body().replace('<Question q="Q0?">', '<Question q="How should developers evaluate the new release this week?">');
+    const r = checkPost(post({ body: b }), { categories, research: 'Version 4.2 reached 1500 users.' });
+    expect(r.rules.find((x) => x.id === 'quotes_grounded')?.pass).toBe(true);
+  });
+
+  it('does not ground a number by a longer number that contains it', () => {
+    const b = body({ extra: 'It now has 42 users and launched in 20 cities.' });
+    const r = checkPost(post({ body: b }), { categories, research: 'Version 4.2 reached 1500 users; 142 users in 2026.' });
+    const rule = r.rules.find((x) => x.id === 'numbers_grounded');
+    expect(rule?.pass).toBe(false);
+    expect(rule?.detail).toContain('42');
+    expect(rule?.detail).toContain('20');
+  });
+
+  it('accepts the same value written with thousands separators or trailing zeros', () => {
+    const b = body({ extra: 'Prices start at $4.50 for 12,000 seats.' });
+    const r = checkPost(post({ body: b }), { categories, research: 'Version 4.2, 1500 users, $4.5 per seat, 12000 seats.' });
+    expect(r.rules.find((x) => x.id === 'numbers_grounded')?.pass).toBe(true);
+  });
+});
+
 describe('helpers', () => {
   it('ignores small counts but keeps specific numbers', () => {
     expect(claimNumbers('3 reasons, 12 vendors, 4.5% growth, $9 plan, 1,200 users')).toEqual(['12', '4.5', '9', '1200']);

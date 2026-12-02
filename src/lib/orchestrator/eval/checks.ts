@@ -73,6 +73,17 @@ function norm(s: string): string {
     .replace(/\s+/g, ' ');
 }
 
+/** Every numeric token in a text, normalized like claimNumbers (no thousands separators, no $ or %). */
+export function numberTokens(text: string): Set<string> {
+  const out = new Set<string>();
+  for (const m of text.replace(/(\d),(\d)/g, '$1$2').matchAll(/\d+(?:\.\d+)?/g)) {
+    out.add(m[0]);
+    // "4.50" and "4.5" are the same value.
+    if (m[0].includes('.')) out.add(String(Number(m[0])));
+  }
+  return out;
+}
+
 /**
  * Numbers a reader would take as a specific claim: anything with a decimal,
  * percent, currency sign or thousands, and any whole number above 10.
@@ -98,7 +109,8 @@ export function claimNumbers(body: string): string[] {
 
 /** Direct quotes of six or more words. */
 export function longQuotes(body: string): string[] {
-  const text = body.replace(/[“”]/g, '"');
+  // Component markup is not prose: an FAQ's q="..." attribute is not a quote.
+  const text = body.replace(/<[^>]+>/g, ' ').replace(/[“”]/g, '"');
   const out: string[] = [];
   for (const m of text.matchAll(/"([^"\n]{10,400})"/g)) {
     const q = m[1].trim();
@@ -205,7 +217,9 @@ export function checkPost(raw: unknown, opts: CheckOptions): CheckResult {
 
     if (opts.research !== undefined) {
       const research = norm(opts.research);
-      const missingNums = claimNumbers(body).filter((n) => !research.includes(n));
+      // Compare whole numeric tokens: "42" is not grounded by "142" or "2042".
+      const researchNums = numberTokens(opts.research);
+      const missingNums = claimNumbers(body).filter((n) => !researchNums.has(n) && !researchNums.has(String(Number(n))));
       add(
         'numbers_grounded',
         missingNums.length === 0,

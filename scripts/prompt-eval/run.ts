@@ -86,6 +86,8 @@ interface Row {
   arm: Arm;
   ok: boolean;
   error?: string;
+  /** Every rejected attempt, in order (rate limits, truncated JSON, schema misses). */
+  attemptErrors?: Array<{ attempt: number; model: string; error: string }>;
   attempts?: number;
   model?: string;
   check?: CheckResult;
@@ -113,19 +115,22 @@ async function main() {
     for (const arm of arms) {
       if (calls++ > 0) await sleep(paceMs);
       let accepted: { raw: unknown; attempts: number; model: string } | undefined;
+      const attemptErrors: Array<{ attempt: number; model: string; error: string }> = [];
       try {
         await generate(bundle, {
           systemPrompt: prompts[arm],
           apiKeyEnv: keyEnv,
           onAccepted: (info) => (accepted = info),
+          onAttemptError: (info) => attemptErrors.push({ ...info, error: info.error.slice(0, 300) }),
         });
         const check = checkPost(accepted!.raw, { categories: siteConfig.categories, research });
-        rows.push({ slug: c.slug, split: c.split, arm, ok: true, attempts: accepted!.attempts, model: accepted!.model, check, raw: accepted!.raw });
+        rows.push({ slug: c.slug, split: c.split, arm, ok: true, attempts: accepted!.attempts, model: accepted!.model, check, raw: accepted!.raw, attemptErrors });
         console.log(`- ${c.slug} [${arm}] score ${(100 * check.score).toFixed(0)}%, attempts ${accepted!.attempts}`);
       } catch (err) {
         const error = err instanceof Error ? err.message : String(err);
-        rows.push({ slug: c.slug, split: c.split, arm, ok: false, error: error.slice(0, 300) });
-        console.log(`- ${c.slug} [${arm}] FAILED: ${error.slice(0, 120)}`);
+        rows.push({ slug: c.slug, split: c.split, arm, ok: false, error: error.slice(0, 300), attemptErrors });
+        console.log(`- ${c.slug} [${arm}] FAILED after ${attemptErrors.length} attempt(s):`);
+        for (const e of attemptErrors) console.log(`    #${e.attempt} ${e.model}: ${e.error.slice(0, 160)}`);
       }
     }
   }

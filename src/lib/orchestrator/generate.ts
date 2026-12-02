@@ -201,6 +201,8 @@ export interface GenerateOptions {
   apiKeyEnv?: string;
   /** Called with the raw parsed JSON of the accepted attempt, before the schema heals it. */
   onAccepted?: (info: { raw: unknown; attempts: number; model: string }) => void;
+  /** Called once per rejected attempt with the reason, so an eval can tell rate limits from bad output. */
+  onAttemptError?: (info: { attempt: number; model: string; error: string }) => void;
 }
 
 export async function generate(
@@ -243,6 +245,7 @@ export async function generate(
       // capped at 30s) so we ride out short capacity spikes instead of burning
       // every attempt in a couple of seconds.
       lastError = err instanceof Error ? err.message : String(err);
+      opts.onAttemptError?.({ attempt, model, error: lastError });
       if (isOverBudgetError(lastError) || isTruncatedJsonError(lastError)) {
         // Deterministic rejection, not a capacity blip: switch models now
         // and skip the backoff — waiting can't shrink the request or stop
@@ -259,6 +262,7 @@ export async function generate(
       parsed = JSON.parse(content);
     } catch {
       lastError = 'response was not valid JSON';
+      opts.onAttemptError?.({ attempt, model, error: lastError });
       continue;
     }
 
@@ -270,6 +274,7 @@ export async function generate(
     lastError = result.error.issues
       .map((i) => `${i.path.join('.') || 'root'} — ${i.message}`)
       .join('; ');
+    opts.onAttemptError?.({ attempt, model, error: lastError });
   }
 
   throw new Error(

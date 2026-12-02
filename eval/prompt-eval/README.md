@@ -19,7 +19,7 @@ No model grades another model here. Every score comes from `src/lib/orchestrator
 
 1. **Find failures.** `npm run eval:audit` (free, offline) or a `train` run of the workflow. Read `corrections.jsonl` for what people actually fix.
 2. **Write a candidate.** Edit `scripts/prompt-eval/candidate-prompt.ts`, looking only at train cases.
-3. **Gate it.** Run the **Prompt Eval** workflow with `split: heldout`. Both prompts write a post for each held-out case from the same fetched sources, and `gate.ts` passes the candidate only if its mean score is at least the baseline's, no rule loses more than one case, it fails no more generations, and at least 6 pairs were scored.
+3. **Gate it.** Add the `run-prompt-eval` label to the PR (or, once the workflow is on `main`, run **Prompt Eval** from the Actions tab with `split: heldout`). The result is posted as a PR comment. Both prompts write a post for each held-out case from the same fetched sources, and `gate.ts` passes the candidate only if its mean score is at least the baseline's, no rule loses more than one case, it fails no more generations, and at least 6 pairs were scored.
 4. **Promote by hand.** If the gate passes, copy the candidate into `SYSTEM_PROMPT` in a PR and merge it yourself. Nothing here changes production on its own.
 
 The held-out cases are never used to write candidates. If they are, the gate stops meaning anything; rebuild the set with `build-cases.ts` in a separate PR.

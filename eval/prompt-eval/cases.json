@@ -1,0 +1,365 @@
+{
+  "note": "Real published posts. Inputs are rebuilt from their source URLs at eval time.",
+  "cases": [
+    {
+      "slug": "claude-api-degraded-performance-multiple-models",
+      "date": "2026-08-18T17:37:12.681Z",
+      "split": "train",
+      "title": "Claude API suffers degraded performance across multiple models",
+      "sources": [
+        {
+          "title": "Degraded performance for multiple models",
+          "url": "https://status.claude.com/incidents/q7txxvbsftgq"
+        }
+      ]
+    },
+    {
+      "slug": "google-buys-spirit-airlines-data-ai",
+      "date": "2026-08-18T16:43:52.420Z",
+      "split": "heldout",
+      "title": "Google pays $10M for Spirit Airlines’ data trove to boost AI training",
+      "sources": [
+        {
+          "title": "Google has acquired the data of failed US airline Spirit",
+          "url": "https://www.theregister.com/ai-and-ml/2026/08/18/google-buys-crashed-airline-spirits-data-at-auction-because-ai/5288962"
+        }
+      ]
+    },
+    {
+      "slug": "amazon-search-ad-tax",
+      "date": "2026-08-18T15:40:40.174Z",
+      "split": "heldout",
+      "title": "Amazon’s Search Ad Revenue Acts Like a Hidden Tax on Sellers",
+      "sources": [
+        {
+          "title": "The Amazon Tax",
+          "url": "https://seths.blog/2026/08/the-amazon-tax/"
+        }
+      ]
+    },
+    {
+      "slug": "google-buys-spirit-airlines-data-for-ai",
+      "date": "2026-08-18T13:03:08.164Z",
+      "split": "train",
+      "title": "Google spends $10 M to acquire Spirit Airlines’ de‑identified data trove for AI training",
+      "sources": [
+        {
+          "title": "Google buys crashed airline Spirit's data at auction, because AI",
+          "url": "https://www.theregister.com/ai-and-ml/2026/08/18/google-buys-crashed-airline-spirits-data-at-auction-because-ai/5288962"
+        }
+      ]
+    },
+    {
+      "slug": "i-dont-enjoy-the-internet-any-more",
+      "date": "2026-08-18T11:35:29.862Z",
+      "split": "train",
+      "title": "Why the Internet Feels Empty: Monetization, Short‑Form, and AI‑Generated Noise",
+      "sources": [
+        {
+          "title": "I don't enjoy the Internet any more",
+          "url": "https://btao.org/posts/2026-08-17-i-dont-enjoy-the-internet/"
+        }
+      ]
+    },
+    {
+      "slug": "ai-meaninglessness-hn-discussion",
+      "date": "2026-08-18T09:42:54.333Z",
+      "split": "train",
+      "title": "When AI Makes Work Feel Meaningless: Insights from an Ask HN Thread",
+      "sources": [
+        {
+          "title": "Ask HN: Does anyone else feel like nothing matters anymore?",
+          "url": "https://news.ycombinator.com/item?id=49340013"
+        }
+      ]
+    },
+    {
+      "slug": "gpt-5-6-sol-pricing-cut-50",
+      "date": "2026-08-18T08:49:25.662Z",
+      "split": "train",
+      "title": "OpenRouter Slashes GPT-5.6 Sol API Pricing by 50%, Boosting Access for Developers",
+      "sources": [
+        {
+          "title": "GPT-5.6 Sol Pricing Cut by 50%",
+          "url": "https://openrouter.ai/openai/gpt-5.6-sol"
+        }
+      ]
+    },
+    {
+      "slug": "israel-fake-think-tank-aims-at-llms",
+      "date": "2026-08-18T06:59:35.932Z",
+      "split": "heldout",
+      "title": "Israel’s Fake Think Tank Targets AI Chatbots with Hundreds of Tailored Articles",
+      "sources": [
+        {
+          "title": "Israel creates fake think tank in likely attempt to dupe AI chatbots",
+          "url": "https://responsiblestatecraft.org/israel-influence-chatgpt/"
+        }
+      ]
+    },
+    {
+      "slug": "india-merchant-fee-upi",
+      "date": "2026-08-18T05:38:38.527Z",
+      "split": "train",
+      "title": "India moves to charge merchants a fee on UPI transactions, ending a decade of free digital payments",
+      "sources": [
+        {
+          "title": "India has paved the way for charging merchants a fee on UPI transactions",
+          "url": "https://www.bbc.com/news/articles/c8xnwqe00v1o"
+        }
+      ]
+    },
+    {
+      "slug": "bluesky-screenshot-logo-trick",
+      "date": "2026-08-18T03:05:01.532Z",
+      "split": "train",
+      "title": "Inside Bluesky’s Screenshot Trick: Using Secure Text Fields to Hide the Logo",
+      "sources": [
+        {
+          "title": "How Bluesky draws its logo on screenshots",
+          "url": "https://timmarinin.net/2026/bluesky-screenshots/"
+        }
+      ]
+    },
+    {
+      "slug": "amazon-rare-book-shipment-ai-training",
+      "date": "2026-08-17T23:32:10.270Z",
+      "split": "train",
+      "title": "Amazon’s Rare-Book Shipment Reveals AI Training Practices and Book Destruction",
+      "sources": [
+        {
+          "title": "We Tracked a Shipment of Rare Books. It Ended at an Amazon AI Training Facility",
+          "url": "https://www.404media.co/we-tracked-a-shipment-of-rare-books-it-ended-at-an-amazon-ai-training-facility/"
+        }
+      ]
+    },
+    {
+      "slug": "group-battery-gifts-energy-costs",
+      "date": "2026-08-17T22:35:11.123Z",
+      "split": "heldout",
+      "title": "Group Battery Gifts: How a €1,600 Home Storage Unit Can Cut Household Energy Costs",
+      "sources": [
+        {
+          "title": "Buy Your Friends Batteries",
+          "url": "https://domenkozar.com/2026/08/17/buy-your-friends-batteries/"
+        }
+      ]
+    },
+    {
+      "slug": "adopting-ai-dr-review-ai-output",
+      "date": "2026-08-17T21:35:21.461Z",
+      "split": "train",
+      "title": "Adopting AI;DR: Why Developers Must Review Every AI‑Generated Message Before Sharing",
+      "sources": [
+        {
+          "title": "AI;DR (AI; Didn't Read)",
+          "url": "https://www.rickmanelius.com/p/aidr-ai-didnt-read"
+        }
+      ]
+    },
+    {
+      "slug": "self-hosting-gitlab-vs-github",
+      "date": "2026-08-17T19:56:17.763Z",
+      "split": "train",
+      "title": "Self‑hosting GitLab vs GitHub: Downtime, Costs, and Operational Trade‑offs",
+      "sources": [
+        {
+          "title": "Ask HN: Alternatives to GitHub",
+          "url": "https://news.ycombinator.com/item?id=49331033"
+        }
+      ]
+    },
+    {
+      "slug": "yale-study-universal-health-coverage-trillion-savings",
+      "date": "2026-08-17T18:01:11.266Z",
+      "split": "heldout",
+      "title": "Yale Study Finds Universal Health Coverage Could Cut US Health Spending by $1 Trillion and Save 114k Lives Annually",
+      "sources": [
+        {
+          "title": "Universal Health Coverage Could Save $1T and 114k Lives a Year, Yale Study",
+          "url": "https://ysph.yale.edu/news-article/universal-health-coverage-could-save-one-trillion-dollars-and-114000-lives-every-year/"
+        }
+      ]
+    },
+    {
+      "slug": "github-outage-no-pr-access",
+      "date": "2026-08-17T16:39:11.301Z",
+      "split": "heldout",
+      "title": "GitHub outage blocks pull request access for developers worldwide",
+      "sources": [
+        {
+          "title": "GitHub down again? no PR access",
+          "url": "https://news.ycombinator.com/item?id=49330632"
+        }
+      ]
+    },
+    {
+      "slug": "buyer-cancels-showing-deflock-hoa-cameras",
+      "date": "2026-08-17T15:34:12.202Z",
+      "split": "heldout",
+      "title": "Buyer Cancels Home Showing After Deflock Reveals HOA’s Two Surveillance Cameras",
+      "sources": [
+        {
+          "title": "Buyer cancels showing after Deflock shows two cameras utilized by the HOA",
+          "url": "https://twitter.com/lydiakauppi/status/2089196932413452386"
+        }
+      ]
+    },
+    {
+      "slug": "github-com-incident-2026-08-17",
+      "date": "2026-08-17T14:38:17.535Z",
+      "split": "train",
+      "title": "GitHub.com authentication outage on Aug 17, 2026 disrupts OTP and email notifications",
+      "sources": [
+        {
+          "title": "Incident with Github.com",
+          "url": "https://www.githubstatus.com/incidents/zkxwbgr0cnmx"
+        }
+      ]
+    },
+    {
+      "slug": "qwen-3-8-27b-overthinking-default",
+      "date": "2026-08-17T10:46:41.015Z",
+      "split": "heldout",
+      "title": "Qwen 3.8 27B delivers strong results but its default high reasoning effort can waste resources",
+      "sources": [
+        {
+          "title": "Qwen 3.8 27B is excellent, but it defaults to overthinking things",
+          "url": "https://simonwillison.net/2026/Aug/16/qwen-38-27b/"
+        }
+      ]
+    },
+    {
+      "slug": "young-people-distrust-ai-ceos-poll",
+      "date": "2026-08-17T08:10:21.676Z",
+      "split": "heldout",
+      "title": "Survey Shows 70%+ of Young Adults Don't Trust Major AI CEOs",
+      "sources": [
+        {
+          "title": "Young People Hate AI CEOs So Passionately That It's Almost Hard to Believe",
+          "url": "https://futurism.com/artificial-intelligence/young-people-ai-ceos-executives-poll"
+        }
+      ]
+    },
+    {
+      "slug": "stripe-acquire-openrouter-7b",
+      "date": "2026-08-17T07:12:38.273Z",
+      "split": "train",
+      "title": "Stripe to acquire OpenRouter for over $7 billion, unifying AI model access",
+      "sources": [
+        {
+          "title": "Stripe will reportedly acquire OpenRouter for $7B+",
+          "url": "https://techcrunch.com/2026/08/16/stripe-will-reportedly-acquire-ai-gateway-startup-openrouter-for-7b/"
+        }
+      ]
+    },
+    {
+      "slug": "anthropic-claude-watermark-controversy",
+      "date": "2026-08-17T01:51:03.423Z",
+      "split": "train",
+      "title": "Anthropic’s Claude watermark alters text semantics, raising quality concerns for developers",
+      "sources": [
+        {
+          "title": "Anthropic's 'Watermark' Text Adulteration in Claude Is a Perversion of Writing",
+          "url": "https://daringfireball.net/2026/08/anthropics_watermark_text_adulteration_in_claude_is_a_perversion_of_writing"
+        }
+      ]
+    },
+    {
+      "slug": "ai-models-trade-knowledge-for-reasoning",
+      "date": "2026-08-16T21:50:44.632Z",
+      "split": "heldout",
+      "title": "AI Labs Are Deliberately Dropping Factual Knowledge to Boost Reasoning Efficiency",
+      "sources": [
+        {
+          "title": "Models Are Getting Dumber on Purpose",
+          "url": "https://w4g1.dev/blog/models-are-getting-dumber-on-purpose"
+        }
+      ]
+    },
+    {
+      "slug": "riscv-shipping-costs-trinidad-engineers",
+      "date": "2026-08-16T19:49:27.964Z",
+      "split": "train",
+      "title": "Why RISC‑V’s Shipping Costs Matter to Engineers in Trinidad and Beyond",
+      "sources": [
+        {
+          "title": "A 3rd World Embedded Engineer Responds to \"RISC-V They Should Have Known Better\"",
+          "url": "https://rvembedded.com/blog_post/12/"
+        }
+      ]
+    },
+    {
+      "slug": "firefox-ios-native-adblocker",
+      "date": "2026-08-16T16:36:54.612Z",
+      "split": "train",
+      "title": "Firefox iOS Gains Built‑In Ad Blocking: What Developers Need to Know",
+      "sources": [
+        {
+          "title": "Firefox for iOS now has a native adblocker",
+          "url": "https://support.mozilla.org/en-US/kb/block-ads-firefox-ios"
+        }
+      ]
+    },
+    {
+      "slug": "claude-system-prompts-impact",
+      "date": "2026-08-16T15:31:34.296Z",
+      "split": "train",
+      "title": "Understanding Claude’s System Prompts: How They Shape Responses and What It Means for Builders",
+      "sources": [
+        {
+          "title": "Claude: System Prompts",
+          "url": "https://platform.claude.com/docs/en/release-notes/system-prompts"
+        }
+      ]
+    },
+    {
+      "slug": "companies-abandoning-ai-generated-code",
+      "date": "2026-08-16T12:56:30.353Z",
+      "split": "train",
+      "title": "Why Some Companies Are Abandoning AI‑Generated Code for Hand‑Written Software",
+      "sources": [
+        {
+          "title": "Ask HN: Do you know of any company that went back to hand-written code?",
+          "url": "https://news.ycombinator.com/item?id=49318906"
+        }
+      ]
+    },
+    {
+      "slug": "llm-trained-only-on-k5-curriculum-hits-ceiling",
+      "date": "2026-08-16T10:54:09.397Z",
+      "split": "train",
+      "title": "LLM trained only on K‑5 curriculum hits hard ceiling on beyond‑grade‑5 tasks",
+      "sources": [
+        {
+          "title": "What happens when an LLM never sees material beyond fifth grade?",
+          "url": "https://littlelearner-ll.github.io/"
+        }
+      ]
+    },
+    {
+      "slug": "ai-giant-working-memory-vs-human-brain",
+      "date": "2026-08-15T22:33:11.100Z",
+      "split": "train",
+      "title": "AI’s external symbolic workspace gives it a working memory far beyond human limits",
+      "sources": [
+        {
+          "title": "AI has access to a vastly larger working memory than the human brain",
+          "url": "https://davidepiffer.com/p/ai-isnt-outthinking-mathematicians"
+        }
+      ]
+    },
+    {
+      "slug": "ai-memory-edge-math",
+      "date": "2026-08-15T20:34:09.734Z",
+      "split": "train",
+      "title": "AI's Memory Edge in Math: Large Context Windows Outperform Human Working Memory",
+      "sources": [
+        {
+          "title": "AI Isn't Outthinking Mathematicians. It's Out-Remembering Them",
+          "url": "https://davidepiffer.com/p/ai-isnt-outthinking-mathematicians"
+        }
+      ]
+    }
+  ]
+}

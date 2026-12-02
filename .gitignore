@@ -8,3 +8,6 @@ admin
 .DS_Store
 *.log
 .wrangler
+
+# Prompt eval run output (uploaded as a workflow artifact instead)
+eval/prompt-eval/results/

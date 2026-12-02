@@ -259,7 +259,7 @@ async function braveWebSearch(query: string): Promise<BraveWebResult[]> {
   return json.web?.results ?? [];
 }
 
-async function scrapeArticle(url: string): Promise<{ title: string; content: string } | null> {
+export async function scrapeArticle(url: string): Promise<{ title: string; content: string } | null> {
   try {
     const res = await fetchWithSsrfProtection(url);
     if (!res) return null;

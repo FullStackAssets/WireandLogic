@@ -128,7 +128,7 @@ export const PostSchema = z.object({
   }),
 });
 
-const SYSTEM_PROMPT = `You are a senior writer producing a single blog post in MDX format for ${siteConfig.audience}.
+export const SYSTEM_PROMPT = `You are a senior writer producing a single blog post in MDX format for ${siteConfig.audience}.
 
 Your output MUST be a valid JSON object with exactly these fields — nothing else, no prose, no code fences:
 {
@@ -190,9 +190,29 @@ HARD RULES:
 - Do not output raw HTML tags except the required custom components and <li> inside Pros/Cons.
 - Do not wrap the JSON in markdown code fences.`;
 
-export async function generate(bundle: ResearchBundle): Promise<GeneratedPost> {
-  const key = process.env[LLM_KEY_ENV];
-  if (!key) throw new Error(`${LLM_KEY_ENV} not set`);
+/**
+ * Options used by the prompt-eval harness (scripts/prompt-eval). Production
+ * calls `generate(bundle)` with none of them, so its behavior is unchanged.
+ */
+export interface GenerateOptions {
+  /** Replace the system prompt (a candidate prompt under evaluation). */
+  systemPrompt?: string;
+  /** Read the API key from this env var instead of the site's default. */
+  apiKeyEnv?: string;
+  /** Called with the raw parsed JSON of the accepted attempt, before the schema heals it. */
+  onAccepted?: (info: { raw: unknown; attempts: number; model: string }) => void;
+  /** Called once per rejected attempt with the reason, so an eval can tell rate limits from bad output. */
+  onAttemptError?: (info: { attempt: number; model: string; error: string }) => void;
+}
+
+export async function generate(
+  bundle: ResearchBundle,
+  opts: GenerateOptions = {},
+): Promise<GeneratedPost> {
+  const keyEnv = opts.apiKeyEnv ?? LLM_KEY_ENV;
+  const systemPrompt = opts.systemPrompt ?? SYSTEM_PROMPT;
+  const key = process.env[keyEnv];
+  if (!key) throw new Error(`${keyEnv} not set`);
 
   const baseUserPrompt = buildUserPrompt(bundle);
   let lastError = '';
@@ -218,13 +238,14 @@ export async function generate(bundle: ResearchBundle): Promise<GeneratedPost> {
 
     let content: string;
     try {
-      content = await callLlm(key, userPrompt, model);
+      content = await callLlm(key, userPrompt, model, systemPrompt);
     } catch (err) {
       // Rate limit / 5xx (e.g. a 503 "model overloaded") / network blip —
       // worth another attempt. Back off with exponential delay (2s, 4s, 8s, 16s,
       // capped at 30s) so we ride out short capacity spikes instead of burning
       // every attempt in a couple of seconds.
       lastError = err instanceof Error ? err.message : String(err);
+      opts.onAttemptError?.({ attempt, model, error: lastError });
       if (isOverBudgetError(lastError) || isTruncatedJsonError(lastError)) {
         // Deterministic rejection, not a capacity blip: switch models now
         // and skip the backoff — waiting can't shrink the request or stop
@@ -241,16 +262,19 @@ export async function generate(bundle: ResearchBundle): Promise<GeneratedPost> {
       parsed = JSON.parse(content);
     } catch {
       lastError = 'response was not valid JSON';
+      opts.onAttemptError?.({ attempt, model, error: lastError });
       continue;
     }
 
     const result = PostSchema.safeParse(parsed);
     if (result.success) {
+      opts.onAccepted?.({ raw: parsed, attempts: attempt, model });
       return finalize(result.data, bundle);
     }
     lastError = result.error.issues
       .map((i) => `${i.path.join('.') || 'root'} — ${i.message}`)
       .join('; ');
+    opts.onAttemptError?.({ attempt, model, error: lastError });
   }
 
   throw new Error(
@@ -258,7 +282,12 @@ export async function generate(bundle: ResearchBundle): Promise<GeneratedPost> {
   );
 }
 
-async function callLlm(key: string, userPrompt: string, model: string): Promise<string> {
+async function callLlm(
+  key: string,
+  userPrompt: string,
+  model: string,
+  systemPrompt: string = SYSTEM_PROMPT,
+): Promise<string> {
   const res = await fetchWithTimeout(
     LLM_URL,
     {
@@ -278,7 +307,7 @@ async function callLlm(key: string, userPrompt: string, model: string): Promise<
         max_tokens: model === LLM_FALLBACK_MODEL ? 8192 : 3584,
         response_format: { type: 'json_object' },
         messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
         ],
       }),
@@ -318,7 +347,7 @@ function finalize(validated: z.infer<typeof PostSchema>, bundle: ResearchBundle)
   };
 }
 
-function buildUserPrompt(bundle: ResearchBundle): string {
+export function buildUserPrompt(bundle: ResearchBundle): string {
   const { winner, articles, transcripts, related } = bundle;
 
   // Excerpt caps are sized so the whole prompt lands around 3.5-4K tokens —

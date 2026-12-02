@@ -1,0 +1,87 @@
+name: Prompt Eval
+
+# Scores the writer prompt with deterministic checks and decides whether a
+# candidate prompt may replace it. Manual only: it calls Groq, and the free
+# tier allows about 200K tokens/day on the primary model, so it should never
+# fire on its own and compete with the hourly post run.
+#
+# Uses the GROQ_EVAL_API_KEY secret when set (recommended: a separate free Groq
+# account, so evals never eat the production quota), otherwise GROQ_API_KEY.
+# It never commits, publishes or deploys. Results are in the run summary and
+# the uploaded artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      split:
+        description: 'heldout (gate decision) or train (to study failures)'
+        default: heldout
+        type: choice
+        options: [heldout, train]
+      limit:
+        description: 'Max cases (0 = all in the split)'
+        default: '0'
+      pace:
+        description: 'Seconds between model calls'
+        default: '65'
+
+concurrency:
+  group: prompt-eval
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Check the Groq key
+        env:
+          GROQ_EVAL_API_KEY: ${{ secrets.GROQ_EVAL_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [ -z "${GROQ_EVAL_API_KEY}${GROQ_API_KEY}" ]; then
+            echo "No Groq key. Add GROQ_EVAL_API_KEY under Settings → Secrets and variables → Actions." >&2
+            exit 1
+          fi
+
+      - name: Audit published posts (no model calls)
+        run: npm run eval:audit | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Run baseline and candidate prompts
+        env:
+          GROQ_EVAL_API_KEY: ${{ secrets.GROQ_EVAL_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SPLIT: ${{ inputs.split }}
+          LIMIT: ${{ inputs.limit }}
+          PACE: ${{ inputs.pace }}
+        run: |
+          npm run eval:run -- --split "$SPLIT" --limit "$LIMIT" --pace "$PACE" | tee run.log
+          { echo '```'; tail -n 4 run.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Gate
+        if: inputs.split == 'heldout'
+        run: |
+          status=0
+          npm run --silent eval:gate > gate.log || status=$?
+          cat gate.log
+          { echo '```'; cat gate.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prompt-eval-results
+          path: eval/prompt-eval/results/
+          if-no-files-found: ignore

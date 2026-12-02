@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-02T23:21:57.083Z",
+  "n": 472,
+  "meanScore": 0.9397001303780956,
+  "allRulesPassed": 200,
+  "byRule": {
+    "shape": {
+      "pass": 472,
+      "total": 472
+    },
+    "title_length": {
+      "pass": 350,
+      "total": 472
+    },
+    "description_length": {
+      "pass": 291,
+      "total": 472
+    },
+    "slug_format": {
+      "pass": 472,
+      "total": 472
+    },
+    "category_allowed": {
+      "pass": 471,
+      "total": 472
+    },
+    "tag_count": {
+      "pass": 472,
+      "total": 472
+    },
+    "section_order": {
+      "pass": 463,
+      "total": 472
+    },
+    "pros_cons_three": {
+      "pass": 417,
+      "total": 472
+    },
+    "faq_three": {
+      "pass": 472,
+      "total": 472
+    },
+    "tags_balanced": {
+      "pass": 472,
+      "total": 472
+    },
+    "no_filler": {
+      "pass": 472,
+      "total": 472
+    },
+    "no_emoji": {
+      "pass": 471,
+      "total": 472
+    },
+    "no_raw_html": {
+      "pass": 471,
+      "total": 472
+    }
+  }
+}
